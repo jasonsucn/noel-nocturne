@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b1713">
+  <meta name="description" content="雪夜序曲，一只可以转动、可以点亮的圣诞音乐匣。">
+  <title>雪夜序曲 · Noël Nocturne</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23f4d39a' d='M16 0l3 11 9-7-7 9 11 3-11 3 7 9-9-7-3 11-3-11-9 7 7-9-11-3 11-3-7-9 9 7z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <svg class="symbol-sheet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 32 32">
+      <path d="M16 1.5 18.35 12l7.2-5.55-5.55 7.2L30.5 16 20 18.35l5.55 7.2-7.2-5.55L16 30.5 13.65 20l-7.2 5.55L12 18.35 1.5 16 12 13.65l-5.55-7.2 7.2 5.55L16 1.5Z" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+      <path d="m16 11 1.4 3.6L21 16l-3.6 1.4L16 21l-1.4-3.6L11 16l3.6-1.4Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="starlet" viewBox="0 0 24 24"><path d="M12 1.5c.75 7.85 2.65 9.75 10.5 10.5-7.85.75-9.75 2.65-10.5 10.5C11.25 14.65 9.35 12.75 1.5 12 9.35 11.25 11.25 9.35 12 1.5Z" fill="currentColor"/></symbol>
+    <symbol id="corner" viewBox="0 0 54 54">
+      <path d="M2 51V14a12 12 0 0 1 12-12h37M6 41V15a9 9 0 0 1 9-9h26M5 20c7.5 0 15-7.5 15-15m-13 8 5-1 1-5m1 7c11 0 17-5 23-12M14 14c0 11-5 17-12 23" fill="none" stroke="currentColor" stroke-width=".65"/>
+      <path d="m15 11 1.2 2.8L19 15l-2.8 1.2L15 19l-1.2-2.8L11 15l2.8-1.2ZM30 11l.65 1.35L32 13l-1.35.65L30 15l-.65-1.35L28 13l1.35-.65Z" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <main class="nocturne" id="nocturne" data-phase="quiet" data-renderer="waiting">
+    <canvas id="scene" class="scene" role="img" aria-label="玻璃罩里的圣诞树，金色缎带绕着覆雪的松枝，树下有一座音乐匣和几件礼物。" tabindex="0"></canvas>
+    <div class="veil" aria-hidden="true"></div>
+    <div class="frame" aria-hidden="true">
+      <svg class="corner nw"><use href="#corner"/></svg><svg class="corner ne"><use href="#corner"/></svg>
+      <svg class="corner sw"><use href="#corner"/></svg><svg class="corner se"><use href="#corner"/></svg>
+      <i class="bezel bezel-top"></i><i class="bezel bezel-bottom"></i>
+    </div>
+
+    <header class="masthead">
+      <div class="wordmark">
+        <svg aria-hidden="true"><use href="#mark"/></svg>
+        <span class="wordmark-text" lang="en">ATELIER NOËL<span>A CHRISTMAS KEEPSAKE</span></span>
+      </div>
+      <span class="edition" lang="en"><span></span> THE WINTER EDITION <span></span></span>
+      <div class="toggles">
+        <button type="button" id="sound" class="switch" aria-pressed="false" aria-label="开启声音" title="开启声音">
+          <svg class="sound-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <path d="M3.5 9h3l4.5-4v14l-4.5-4h-3z" stroke-linejoin="round"/><path class="sound-on" d="M15 8.5a5 5 0 0 1 0 7m3-9.5a8.5 8.5 0 0 1 0 12" stroke-linecap="round"/><path class="sound-off" d="m15.5 10 4 4m0-4-4 4" stroke-linecap="round"/>
+          </svg>
+          <span id="sound-label">声音关</span>
+        </button>
+        <button type="button" id="motion" class="switch icon-switch" aria-pressed="false" aria-label="暂停环境动效" title="暂停环境动效">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="motion-on" d="M9 6v12m6-12v12"/><path class="motion-off" d="m9 6 9 6-9 6Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="letter" aria-labelledby="title">
+      <div class="chapter"><span class="chapter-line"></span><span id="chapter-no">I</span><span class="chapter-dot"></span><span id="chapter-title" lang="en">THE QUIET HOUR</span></div>
+      <h1 id="title" lang="en"><span>Noël</span> <em>Nocturne<span class="punct">.</span></em></h1>
+      <div class="local-title"><span>雪夜序曲</span><span class="letter-rule"></span></div>
+      <p class="note" id="note">拧亮这只圣诞音乐匣，<br class="desktop-break">让一束光从松枝升起，落进寒夜里。</p>
+    </section>
+
+    <div class="action">
+      <div class="action-tools">
+        <button class="light-button" id="kindle" type="button" disabled>
+          <svg class="button-star" aria-hidden="true"><use href="#starlet"/></svg>
+          <span id="kindle-label">点亮圣诞</span>
+          <svg class="button-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" class="wish-link" id="wish-open" hidden>刻一句祝福</button>
+      </div>
+      <span class="action-caption" id="action-caption" lang="en">KINDLE THE TREE</span>
+    </div>
+
+    <div class="engraving" aria-hidden="true"><span class="engrave-line"></span><span>FIG. I</span><span class="engrave-index">THE FIR UNDER GLASS</span></div>
+
+    <footer class="colophon">
+      <div class="date-mark"><span lang="en">24<span class="date-slash"> / </span>XII</span><span>平安夜<span class="desktop-date" lang="en"> · CHRISTMAS EVE</span></span></div>
+      <span class="floret" aria-hidden="true">·&nbsp; <svg><use href="#starlet"/></svg> &nbsp;·</span>
+      <div class="view-controls" id="view-controls">
+        <span class="drag-hint" id="drag-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="4.5" transform="rotate(-24 12 12)"/><path d="M12 4v16m-8-8h16" opacity=".52"/><circle cx="18.7" cy="7.3" r="1.35" fill="currentColor"/></svg>拖动旋转</span>
+        <button type="button" id="reset-view" class="reset-view" aria-label="复位视角" title="复位视角"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11a7 7 0 1 1 1.6 5.7M5 6v5h5"/></svg></button>
+      </div>
+      <span id="poster-tag" class="poster-tag" hidden>静景模式</span>
+    </footer>
+    <p class="sr-only" id="stage-status" role="status"></p>
+    <p class="sr-only" id="stage-keys">方向键旋转音乐匣，Home 键复位。也可以拖动音乐匣来旋转。</p>
+    <dialog class="wish-dialog" id="wish-dialog" aria-labelledby="wish-title">
+      <form id="wish-form">
+        <span class="dialog-kicker" lang="en">III &nbsp; / &nbsp; A WISH IN BRASS</span>
+        <h2 id="wish-title">把祝福刻在匣身</h2>
+        <p id="wish-help">这句祝福只留在当前页面，不上传，也不会在关闭后保存。</p>
+        <label for="wish-text">你的祝福</label>
+        <input id="wish-text" type="text" maxlength="22" placeholder="例如：愿你所到之处皆有暖光" aria-describedby="wish-help" autocomplete="off" spellcheck="false" autofocus>
+        <div class="wish-actions">
+          <button type="submit" class="wish-commit" id="wish-commit">刻上祝福</button>
+          <button type="button" class="wish-clear" id="wish-clear" hidden>抹去刻字</button>
+          <button type="button" class="wish-cancel" id="wish-cancel">取消</button>
+        </div>
+      </form>
+    </dialog>
+    <noscript><p class="no-script">圣诞快乐！启用 JavaScript，即可转动并点亮这只音乐匣。</p></noscript>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

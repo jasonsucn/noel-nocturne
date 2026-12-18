@@ -1,0 +1,6 @@
+* { box-sizing:border-box; }
+body { background:#1d2220; color:#f4ebdb; margin:0; min-height:100vh; min-width:100vw; width:max-content; padding:8px; display:flex; justify-content:center; align-items:center; gap:20px; font:14px/1.55 system-ui,sans-serif; }
+iframe { display:block; flex:none; border:0; }
+.testing { width:min(360px,44vw); align-self:center; }
+.testing button { padding:9px 12px; color:#151a15; background:#f1d5a2; cursor:pointer; }
+output { display:block; white-space:pre-wrap; margin-top:10px; }
